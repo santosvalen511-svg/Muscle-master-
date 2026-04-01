@@ -1,0 +1,39 @@
+-- =====================================================
+--   Private Hiichill | Muscle Master SAFE Script
+--   Anti-Ban | Auto Lift | Fast Rebirth | Anti-AFK
+--   Windows GUI Control Panel
+-- =====================================================
+
+local Players        = game:GetService("Players")
+local RunService     = game:GetService("RunService")
+local TweenService   = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local VirtualUser    = game:GetService("VirtualUser")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Stats          = game:GetService("Stats")
+
+local Player    = Players.LocalPlayer
+local Character = Player.Character or Player.CharacterAdded:Wait()
+local Humanoid  = Character:WaitForChild("Humanoid")
+local RootPart  = Character:WaitForChild("HumanoidRootPart")
+
+-- =====================================================
+-- SAFE STATE (all features OFF by default)
+-- =====================================================
+local State = {
+    AutoLift    = false,
+    AutoRebirth = false,
+    AntiAFK     = false,
+    Dragging    = false,
+    Minimized   = false,
+}
+local Loops = {}
+
+-- =====================================================
+-- SAFE RANDOM DELAY (humanizes actions, avoids detection)
+-- =====================================================
+local function RandWait(min, max)
+    task.wait(min + math.random() * (max - min))
+end
+
+-- =====================================================
